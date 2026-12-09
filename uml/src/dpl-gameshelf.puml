@@ -1,0 +1,53 @@
+@startuml dpl-gameshelf
+!include _static.iuml
+!pragma layout smetana
+skinparam componentStyle uml2
+skinparam NodeBackgroundColor white
+skinparam NodeBorderColor black
+skinparam ArtifactBackgroundColor white
+skinparam ArtifactBorderColor black
+skinparam ComponentBackgroundColor white
+skinparam ComponentBorderColor black
+skinparam DatabaseBackgroundColor white
+skinparam DatabaseBorderColor black
+skinparam FolderBackgroundColor white
+skinparam FolderBorderColor black
+skinparam FileBackgroundColor white
+skinparam FileBorderColor black
+skinparam InterfaceBackgroundColor white
+skinparam InterfaceBorderColor black
+skinparam RectangleBackgroundColor white
+skinparam RectangleBorderColor black
+skinparam RectangleStereotypeFontStyle normal
+skinparam FolderFontStyle normal
+
+node "<b>Компьютер игрока</b>\n(Windows 10/11 или Ubuntu 22.04+)" <<device>> as PC {
+  rectangle "<b>GameShelf / JRE 21</b>\n(образ jpackage)" <<executionEnvironment>> as JVM {
+    artifact "<b>gameshelf-app</b>" <<artifact>> as APP {
+      folder "«folder» <b>app</b>" as LIB {
+        file "gameshelf-timetracking-0.1.0.jar" <<library>> as JTT
+        file "gameshelf-progress-0.1.0.jar" <<library>> as JPRG
+        file "gameshelf-storage-0.1.0.jar" <<library>> as JSTO
+      }
+    }
+    component "<b>Timetracking</b>" <<component>> as TT
+    () " " as ISTA
+    component "<b>Progress</b>" <<component>> as PRG
+  }
+  folder "«folder» <b>Данные</b>" as PROFILE {
+    database "gameshelf.db" <<file>> as DB
+    file "gameshelf.log" <<file>> as LOG
+  }
+}
+node "<b>Сервер Steam</b>\n\nSteam Web API" <<device>> as STEAM
+node "<b>Сервер RAWG</b>\n\nRAWG API" <<device>> as RAWG
+
+JTT ..> TT : <U+2003>«manifest»
+JPRG ..> PRG : <U+2003>«manifest»
+TT -right-( ISTA
+ISTA -right- PRG : <U+2003>IStatuses
+JSTO ...> DB : <U+2003>JDBC
+PC --- STEAM : <U+2003>HTTPS
+PC --- RAWG : <U+2003>HTTPS
+STEAM -[hidden]down- RAWG
+@enduml
