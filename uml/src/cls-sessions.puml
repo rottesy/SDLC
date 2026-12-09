@@ -1,0 +1,87 @@
+@startuml cls-sessions
+!include _static.iuml
+hide circle
+skinparam ClassBackgroundColor white
+skinparam ClassBorderColor black
+skinparam ClassAttributeIconSize 0
+skinparam ClassFontStyle bold
+
+class SessionService {
+  − openRowId : long
+  + start(gameId : long, stopOtherConfirmed : Boolean,\n   choice : ReplayChoice) : StartResult
+  + checkpoint() : void
+  + stop() : StopResult
+  + recoverAfterCrash() : int
+  + totalPlayed(gameId : long) : Duration
+}
+
+class SessionTimer {
+  − clock : Clock
+  + isRunningFor(gameId : long) : Boolean
+  + start(gameId : long) : Active
+  + elapsed() : Duration
+  + stop() : Active
+}
+
+class Active <<record>> {
+  − gameId : long
+  − start : LocalDateTime
+}
+
+class PlaySession <<record>> {
+  − id : long
+  − gameId : long
+  − start : LocalDateTime
+  − end : LocalDateTime
+  − source : SessionSource
+  + duration() : Duration
+  + overlaps(otherStart : LocalDateTime,\n   otherEnd : LocalDateTime) : Boolean
+}
+
+class StatusService {
+  + statusOf(gameId : long) : GameStatus
+  + change(gameId : long, to : GameStatus) : GameStatus
+  + onSessionStart(c : Connection, gameId : long) : GameStatus [0..1]
+}
+
+class StatusPolicy {
+  + allows(from : GameStatus, to : GameStatus,\n   trigger : Trigger) : Boolean
+  + onSessionStart(current : GameStatus) : GameStatus [0..1]
+}
+
+enum GameStatus <<enumeration>> {
+  BACKLOG
+  PLAYING
+  ON_HOLD
+  COMPLETED
+  COMPLETED_100
+  DROPPED
+}
+
+class SessionRepository {
+  + insert(c : Connection, s : SessionRow) : long
+  + findOpen(c : Connection) : SessionRow [*]
+}
+
+class Database {
+  − url : String
+  {static} + open(file : Path) : Database
+  + inTransaction<T>(work : SqlWork<T>) : T
+  + close() : void
+}
+
+class AutoCloseable <<interface>> {
+  + close() : void
+}
+
+SessionService --> "− timer<color:white>__</color>" SessionTimer
+SessionService ..> PlaySession : «create»\n<color:white>_</color>
+SessionService --> "− statuses<color:white>__</color>" StatusService
+SessionService "<color:white>___</color>1\n<color:white>_</color>" *-- "1  − sessions<color:white>_</color>" SessionRepository
+SessionService --> "− db<color:white>____</color>" Database
+SessionTimer "1<color:white>__</color>" *-- "0..1  − active<color:white>_</color>" Active
+StatusService "1<color:white>__</color>" *-- "1  − policy<color:white>_</color>" StatusPolicy
+StatusService --> "− db<color:white>__</color>" Database
+StatusPolicy ..> GameStatus : «use»<color:white>_</color>\n<color:white>______________</color>
+Database ..|> AutoCloseable
+@enduml

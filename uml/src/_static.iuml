@@ -1,0 +1,22 @@
+' Оформление статических диаграмм ЛР6 – как в примерах задания (ADR-0008)
+' Раскладка по умолчанию – Graphviz (dot) с прямыми углами: так нарисована диаграмма классов в примере задания.
+' Диаграммы компонентов и развёртывания в примерах с обычными линиями – в них задано !pragma layout smetana.
+skinparam dpi 200
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 13
+skinparam ArrowColor black
+skinparam roundCorner 0
+skinparam linetype ortho
+skinparam BackgroundColor white
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+' Стереотипы прямым шрифтом, как в примерах задания
+skinparam ClassStereotypeFontStyle normal
+skinparam ComponentStereotypeFontStyle normal
+skinparam NodeStereotypeFontStyle normal
+skinparam ArtifactStereotypeFontStyle normal
+skinparam FileStereotypeFontStyle normal
+skinparam DatabaseStereotypeFontStyle normal
+skinparam FolderStereotypeFontStyle normal

@@ -1,4 +1,4 @@
-# UML-модель динамического поведения GameShelf
+# UML-модель GameShelf
 
 Модель построена по SRS 0.4 и SDD в лабораторной работе № 5. Диаграммы описаны текстом на PlantUML (решение ADR-0008) в строгой нотации UML 2.5: узлы решения – ромбы со сторожевыми условиями в квадратных скобках, линии жизни – прямоугольники «имя:Класс», условие расширения – примечание к связи extend, каждая диаграмма – в рамке с видом и номером (`use case UCD-01`, `activity AD-01`, `state machine SM-01`, `sd SD-01`); на диаграмме вариантов использования у каждого актёра и прецедента есть краткое описание. Готовые изображения: PNG в `img/` (для SDD и просмотра на GitHub) и векторные PDF в `pdf/` (для печати и сдачи).
 
@@ -11,6 +11,16 @@
 | SM-02 Состояния «Игровая сессия» | `src/st-session.puml` | [st-session.pdf](pdf/st-session.pdf) | REQ-FUNC-006, REQ-REL-001 | 009-state-dynamics |
 | SD-01 Последовательность «Запуск таймера» | `src/seq-start-timer.puml` | [seq-start-timer.pdf](pdf/seq-start-timer.pdf) | `SessionService.start` | 007-interaction |
 | SD-02 Последовательность «Импорт Steam» | `src/seq-steam-import.puml` | [seq-steam-import.pdf](pdf/seq-steam-import.pdf) | Асинхронный импорт, UC-14, UC-16 | 007-interaction |
+
+## Статическая структура (ЛР6)
+
+Диаграммы классов, компонентов и развёртывания оформлены как примеры задания ЛР6 (общий стиль `src/_static.iuml`, без рамки, PDF – лист A4 альбомный).
+
+| Диаграмма | Исходник | PDF | Что показывает | Представление SDD |
+|-----------|----------|-----|----------------|-------------------|
+| CD-01 Классы учёта сессий | `src/cls-sessions.puml` | [cls-sessions.pdf](pdf/cls-sessions.pdf) | 10 классов итерации 1: сервисы, записи, перечисление, интерфейс | 004-logical |
+| CMP-01 Компоненты GameShelf | – | [cmp-gameshelf.pdf](pdf/cmp-gameshelf.pdf) | Модули Maven с портами, сборочные соединители «шар – гнездо», делегирование к портам подсистемы, зависимости от SQLite, Steam и RAWG | 002-composition, 003-dependency |
+| DPL-01 Развёртывание | `src/dpl-gameshelf.puml` | [dpl-gameshelf.pdf](pdf/dpl-gameshelf.pdf) | Компьютер игрока, JRE jpackage, JAR-артефакты, файл БД, серверы Steam и RAWG | 011-deployment |
 
 Описания актёров и прецедентов (краткое описание, предусловия, потоки событий, постусловия) – [use-cases.md](use-cases.md).
 
